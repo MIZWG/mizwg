@@ -606,3 +606,141 @@ table tr:hover {
         display: none;
     }
 }
+
+/* ======================================================================
+   2026-12 redesign: image-led header, full-width bands instead of boxed
+   cards, deep navy + ice palette. Overrides the rules above; class names
+   are unchanged so every page (including the generated talks page) works.
+   Backup of the previous stylesheet: styles.css.bak-2026-12-09-preredesign
+   ====================================================================== */
+:root {
+    --deep-blue: #14243d;      /* headings, header overlay, footer */
+    --primary-blue: #1d6684;   /* links and buttons, 5.9:1 on white */
+    --accent-blue: #6fa9bf;    /* rules and small accents only */
+    --light-blue: #dfe9ee;
+    --ice-blue: #f2f6f8;       /* alternate band */
+    --text-dark: #1f2a36;
+    --text-light: #5a6774;
+    --shadow: none;
+    --shadow-hover: none;
+    --border-radius: 4px;
+    --band-width: 960px;
+}
+body { background: var(--white); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+a { color: var(--primary-blue); }
+a:hover { color: var(--deep-blue); }
+
+/* Photo header */
+header { background: var(--deep-blue); text-align: left; padding: 5.5rem max(1.25rem, calc((100% - var(--band-width)) / 2)) 3rem; }
+header::before { background-image: linear-gradient(180deg, rgba(20,36,61,0.35) 0%, rgba(20,36,61,0.85) 100%), url('../sea_ice_background.jpeg'); opacity: 1; }
+header h1 { font-size: 2.4rem; text-shadow: none; letter-spacing: -0.01em; }
+header .tagline { color: #d6e4ec; letter-spacing: 0.02em; font-weight: 400; }
+
+/* Navigation: quiet white bar */
+nav { background: var(--white); border-bottom: 1px solid var(--light-blue); box-shadow: none; }
+nav ul { max-width: var(--band-width); justify-content: flex-start; }
+nav ul li a { color: var(--text-dark); padding: 0.95rem 1rem; }
+nav ul li:first-child a { padding-left: 0; }
+nav ul li a:hover, nav ul li a.active { background: none; color: var(--primary-blue); }
+nav ul li a::after { background: var(--primary-blue); height: 2px; left: 1rem; right: 1rem; width: auto; transform: scaleX(0); transform-origin: left; }
+nav ul li:first-child a::after { left: 0; }
+nav ul li a:hover::after, nav ul li a.active::after { width: auto; transform: scaleX(1); }
+
+/* Bands */
+main { max-width: none; padding: 0; }
+main > .card, main > .grid, main > section { margin: 0; padding: 3rem max(1.25rem, calc((100% - var(--band-width)) / 2)); border-radius: 0; box-shadow: none; background: var(--white); }
+main > :nth-child(even of .card, .grid, section) { background: var(--ice-blue); }
+.card, .card:hover { box-shadow: none; transform: none; border-radius: 0; }
+.grid > .card { background: transparent; padding: 0; margin: 0; }
+.card h2 { color: var(--deep-blue); border-bottom: 0; padding-bottom: 0; margin-bottom: 1rem; font-size: 1.5rem; }
+.card h2::before { content: ''; display: block; width: 2.5rem; height: 3px; background: var(--accent-blue); margin-bottom: 0.9rem; }
+.card.feature { border-left: 0; background: var(--ice-blue); }
+.card.highlight { background: var(--deep-blue); }
+.card.highlight h2::before { background: var(--accent-blue); }
+.card.highlight p, .card.highlight li { color: #e3ecf1; }
+.card.highlight a:not(.btn) { color: #ffffff; text-decoration: underline; }
+
+/* Buttons */
+.btn { border-radius: var(--border-radius); box-shadow: none; }
+.btn-primary { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.btn-primary:hover { background: var(--deep-blue); border-color: var(--deep-blue); color: #fff; transform: none; box-shadow: none; }
+.btn-outline { color: var(--primary-blue); border-color: var(--primary-blue); background: transparent; }
+.btn-outline:hover { background: var(--primary-blue); color: #fff; transform: none; }
+.card.highlight .btn-outline { color: #fff; border-color: #fff; }
+.card.highlight .btn-outline:hover { background: #fff; color: var(--deep-blue); }
+
+/* Timeline and small pieces */
+.timeline li::before { background: var(--accent-blue); box-shadow: none; }
+.badge { border-radius: 3px; }
+main .member-card { background: transparent; box-shadow: none; border: 0; border-top: 2px solid var(--light-blue); border-radius: 0; padding: 0.9rem 0 0; transform: none; }
+main .member-card:hover { box-shadow: none; transform: none; }
+main .member-card.leadership { border-top-color: var(--primary-blue); }
+.logo-container img { box-shadow: none; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; margin: 0.5rem 0 1rem; }
+.facts dt { font-weight: 600; color: var(--deep-blue); }
+.facts dd { margin: 0; }
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 600; color: var(--accent-blue); margin-bottom: 0.4rem; }
+
+footer { background: var(--deep-blue); }
+@media (max-width: 600px) {
+  header { padding-top: 3.5rem; }
+  header h1 { font-size: 1.8rem; }
+  nav ul li a { padding: 0.8rem 0.7rem; }
+  .facts { grid-template-columns: 1fr; }
+}
+.member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem 2rem; }
+.member-card h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+.member-card p { font-size: 0.92rem; color: var(--text-light); margin: 0; }
+.card.highlight dt, .card.highlight strong { color: #ffffff; }
+footer p { color: #c9d6de; }
+footer a { color: #ffffff; }
+
+/* 2026-12-09 revision: light throughout, no white text anywhere (Noa). */
+header { background: #ffffff; padding: 4rem max(1.25rem, calc((100% - var(--band-width)) / 2)) 2.5rem; }
+header::before { background-image: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.88) 100%), url('../sea_ice_background.jpeg'); opacity: 1; }
+header h1 { color: var(--deep-blue); text-shadow: none; }
+header .tagline { color: var(--text-dark); }
+.card.highlight { background: #e8f1f5; }
+.card.highlight h2 { color: var(--deep-blue); }
+.card.highlight p, .card.highlight li, .card.highlight dd { color: var(--text-dark); }
+.card.highlight dt, .card.highlight strong { color: var(--deep-blue); }
+.card.highlight a:not(.btn) { color: var(--primary-blue); }
+.kicker { color: var(--primary-blue); }
+.btn-primary, .btn-primary:hover { background: #dcebf2; border: 2px solid var(--primary-blue); color: var(--deep-blue); }
+.btn-primary:hover { background: #cfe3ec; }
+.btn-outline:hover { background: #eef5f8; color: var(--deep-blue); }
+.card.highlight .btn-outline { color: var(--deep-blue); border-color: var(--primary-blue); background: #ffffff; }
+.card.highlight .btn-outline:hover { background: #eef5f8; color: var(--deep-blue); }
+footer { background: var(--ice-blue); border-top: 1px solid var(--light-blue); }
+footer, footer p { color: var(--text-light); }
+footer a { color: var(--primary-blue); }
+.polar-sidebar-toggle { background: #dcebf2 !important; color: var(--deep-blue) !important; }
+table th { background: #e8f1f5; color: var(--deep-blue); }
+.badge-upcoming, .badge-past { background: #dcebf2; color: var(--deep-blue); }
+header::before { background-image: linear-gradient(90deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.15) 100%), url('../sea_ice_background.jpeg'); }
+header h1, header .tagline { text-shadow: 0 0 18px rgba(255,255,255,0.8); }
+
+/* Separator between current and past events in the top nav */
+nav ul li.nav-sep { display: flex; align-items: center; padding: 0 0.6rem 0 0.9rem; margin-left: 0.3rem; border-left: 1px solid var(--light-blue); }
+nav ul li.nav-sep span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dark); opacity: 0.6; }
+
+/* Member names linked to Google Scholar */
+.member-card h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.member-card h3 a:hover, .member-card h3 a:focus { color: var(--primary-blue); border-bottom-color: currentColor; }
+
+/* Static member map (members.html), drawn by tools/make_member_map.py */
+.member-map { display: block; width: 100%; height: auto; margin: 1rem 0 1.25rem; }
+.member-map-list { columns: 2 280px; column-gap: 2rem; padding-left: 1.1rem; font-size: 0.92rem; color: var(--text-light); }
+.member-map-list li { break-inside: avoid; margin-bottom: 0.3rem; }
+.member-map-list strong { color: var(--text-dark); font-weight: 600; }
+
+.member-map-wrap { position: relative; max-width: 1000px; margin: 0 auto; }
+.member-map-wrap .member-map { display: block; width: 100%; height: auto; }
+.map-dot { position: absolute; width: var(--d); height: var(--d); transform: translate(-50%, -50%);
+  border-radius: 50%; border: 1px solid #0b3d66; background: rgba(42,127,191,.85); padding: 0; cursor: pointer; }
+.map-dot:hover, .map-dot:focus { background: #0b3d66; z-index: 5; outline: none; }
+.map-tip { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: #fff; color: #1a2a3a; border: 1px solid #c3d0db; border-radius: 6px; padding: 6px 10px;
+  font-size: .85rem; text-align: left; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.map-tip ul { margin: 2px 0 0; padding-left: 16px; }
+.map-dot:hover .map-tip, .map-dot:focus .map-tip { display: block; }
